@@ -1,0 +1,54 @@
+Cliente
+idCliente (PK)
+nome
+telefone
+endereço
+
+Veículo
+idVeiculo (PK)
+placa
+modelo
+ano
+idCliente (FK)
+Um cliente pode ter vários veículos.
+
+Mecânico
+idMecanico (PK)
+nome
+endereço
+especialidade
+
+Equipe
+idEquipe (PK)
+nomeEquipe
+Relacionamento: Equipe-Mecânico
+Uma equipe possui vários mecânicos.
+Um mecânico pode participar de várias equipes.
+
+Ordem de Serviço (OS)
+idOS (PK)
+dataEmissao
+dataConclusao
+valorTotal
+status (Aberta, Em execução, Concluída, Cancelada)
+autorizada (Sim/Não)
+idVeiculo (FK)
+idEquipe (FK)
+
+Serviço
+idServico (PK)
+descricao
+valorReferencia
+Relacionamento: OS-Serviço
+Uma OS pode conter vários serviços.
+Cada serviço pode estar em várias OS.
+
+Peça
+idPeca (PK)
+descricao
+valorUnitario
+estoque
+
+Relacionamento: OS-Peça
+Uma OS pode utilizar várias peças.
+Cada peça pode estar em várias OS.
