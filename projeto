@@ -1,0 +1,45 @@
+Estrutura do Modelo EER
+
+Entidade: Cliente
+idCliente (PK)
+nome
+endereço
+tipoCliente (PF ou PJ)
+
+Subclasses:
+Pessoa Física
+CPF
+
+Pessoa Jurídica
+CNPJ
+
+Especialização disjunta e total: um cliente é obrigatoriamente PF ou PJ, nunca ambos.
+
+🔹 Entidade: Pagamento
+idPagamento (PK)
+tipoPagamento (Cartão, Pix, Boleto, etc.)
+dadosPagamento
+idCliente (FK)
+Relacionamento 1:N entre Cliente e Pagamento (um cliente pode ter várias formas de pagamento).
+
+🔹 Entidade: Pedido
+idPedido (PK)
+dataPedido
+idCliente (FK)
+
+🔹 Entidade: Entrega
+idEntrega (PK)
+statusEntrega (Em trânsito, Entregue, Cancelado, etc.)
+codigoRastreio
+idPedido (FK)
+
+🔹 Entidade: Produto
+idProduto (PK)
+nomeProduto
+preco
+estoque
+
+🔹 Relacionamento: ItemPedido
+idPedido (FK)
+idProduto (FK)
+quantidade
